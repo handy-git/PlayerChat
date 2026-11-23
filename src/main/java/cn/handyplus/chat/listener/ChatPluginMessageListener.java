@@ -9,11 +9,7 @@ import cn.handyplus.chat.util.PlayerListUtil;
 import cn.handyplus.lib.constants.BaseConstants;
 import cn.handyplus.lib.core.CollUtil;
 import cn.handyplus.lib.core.DateUtil;
-import cn.handyplus.lib.core.MapUtil;
-import cn.handyplus.lib.core.StrUtil;
-import cn.handyplus.lib.util.BaseUtil;
 import cn.handyplus.lib.util.BcUtil;
-import cn.handyplus.lib.util.HandyConfigUtil;
 import cn.handyplus.lib.util.MessageUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -57,8 +53,6 @@ public class ChatPluginMessageListener implements PluginMessageListener {
     public void onPluginMessageReceived(@NotNull String channel, @NotNull Player player, byte[] message) {
         // DEBUG消息: 打印收到的通道与报文长度
         MessageUtil.sendConsoleDebugMessage("&e[PlayerChat] 收到BC消息 channel=" + channel + " len=" + message.length);
-        // 解析并写回子服标识
-        this.saveServerName(message);
         // 自定义消息处理
         String server = BaseConstants.CONFIG.getString("server", ChatConstants.DEFAULT_SERVER);
         // 设置玩家列表
@@ -95,30 +89,6 @@ public class ChatPluginMessageListener implements PluginMessageListener {
         }
         // 发送消息
         HornUtil.sendMsg(null, bcMessageParam);
-    }
-
-    /**
-     * 解析子服标识并写回配置
-     * 仅当配置仍是占位默认值且解析值有效并发生变化时才写回, 避免覆盖管理员手动配置和重复写盘
-     *
-     * @param message 消息
-     * @since 3.10.6
-     */
-    private void saveServerName(byte[] message) {
-        Optional<String> serverNameOptional = BcUtil.getServerName(message);
-        if (!serverNameOptional.isPresent()) {
-            return;
-        }
-        String serverName = serverNameOptional.get();
-        // 已收到代理 GetServer 回包, 本次会话无需再重复请求
-        ChatConstants.SERVER_NAME_DETECTED = true;
-        String current = BaseConstants.CONFIG.getString("server", ChatConstants.DEFAULT_SERVER);
-        if (StrUtil.isEmpty(serverName) || !ChatConstants.DEFAULT_SERVER.equals(current) || serverName.equals(current)) {
-            return;
-        }
-        // 写回配置文件, 之后各处正常读取该配置即可
-        HandyConfigUtil.setPath(BaseConstants.CONFIG, "server", serverName, "config.yml");
-        MessageUtil.sendConsoleMessage(BaseUtil.getLangMsg("getServerNameMsg", MapUtil.of("${detectedServer}", serverName)));
     }
 
 }

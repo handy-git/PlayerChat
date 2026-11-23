@@ -39,7 +39,7 @@ public class PlayerChat extends JavaPlugin {
                 .enableSql("cn.handyplus.chat.enter")
                 .initClickEvent("cn.handyplus.chat.listener.gui")
                 .addMetrics(18860)
-                .enableBc()
+                .enableBc("server")
                 .checkVersion();
         ChatPluginMessageListener.getInstance().register();
         // 定时任务启动
