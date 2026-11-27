@@ -568,12 +568,14 @@ public class ChatUtil {
     public static boolean blackListCheck(String message) {
         List<String> blacklist = BaseConstants.CONFIG.getStringList("blacklist");
         String stripColorMessage = BaseUtil.stripColor(message);
+        // 去除全部空白字符插空格绕过
+        String noWhitespaceMessage = StrUtil.deleteWhitespace(stripColorMessage);
         if (CollUtil.isNotEmpty(blacklist)) {
             for (String blackMsg : blacklist) {
                 if (StrUtil.isEmpty(blackMsg)) {
                     continue;
                 }
-                if (StrUtil.contains(stripColorMessage, blackMsg)) {
+                if (StrUtil.contains(noWhitespaceMessage, blackMsg)) {
                     return true;
                 }
             }
