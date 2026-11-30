@@ -15,6 +15,8 @@ at:
   enable: true
   # 音效列表 https://bukkit.windit.net/javadoc/org/bukkit/Sound.html
   sound: "BLOCK_ANVIL_LAND"
+  # 是否自动艾特, 开启后输入玩家名会自动识别为@该玩家
+  autoAt: true
   # 是否保留@符号
   keepAt: false
   # @默认的颜色

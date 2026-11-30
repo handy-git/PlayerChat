@@ -317,10 +317,13 @@ public class ChatUtil {
             return message;
         }
         List<String> messageList = StrUtil.strToStrList(message, " ");
-        for (String name : messageList) {
-            if (CollUtil.contains(ChatConstants.PLAYER_LIST, name)) {
-                String namePattern = "(?<!\\S)" + Pattern.quote(name) + "(?!\\S)";
-                message = message.replaceFirst(namePattern, Matcher.quoteReplacement("@" + name));
+        boolean autoAt = ConfigUtil.CHAT_CONFIG.getBoolean("at.autoAt", true);
+        if (autoAt) {
+            for (String name : messageList) {
+                if (CollUtil.contains(ChatConstants.PLAYER_LIST, name)) {
+                    String namePattern = "(?<!\\S)" + Pattern.quote(name) + "(?!\\S)";
+                    message = message.replaceFirst(namePattern, Matcher.quoteReplacement("@" + name));
+                }
             }
         }
         // 提取@的玩家名
