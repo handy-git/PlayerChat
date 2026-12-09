@@ -66,6 +66,12 @@ repeatChat:
 # 超出后拒绝发送并提示玩家, 私信和喇叭同样受限
 chatLength: 100
 
+# 是否取消聊天事件
+# true: 取消事件, 由本插件接管全部投递(默认)
+# false: 不取消事件, 改为清空原版收件人, 使依赖 ignoreCancelled 的插件(如问答类插件)也能收到消息
+# 注意 false 时其他聊天类插件可能重复转发或重复记录
+cancelChatEvent: true
+
 # 聊天黑名单
 blacklist:
   - '操'

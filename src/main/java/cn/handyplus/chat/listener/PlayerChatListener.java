@@ -9,6 +9,7 @@ import cn.handyplus.chat.event.PlayerChannelChatEvent;
 import cn.handyplus.chat.event.PlayerChannelTellEvent;
 import cn.handyplus.chat.param.ChatParam;
 import cn.handyplus.lib.annotation.HandyListener;
+import cn.handyplus.lib.constants.BaseConstants;
 import cn.handyplus.lib.core.CollUtil;
 import cn.handyplus.lib.core.JsonUtil;
 import cn.handyplus.lib.core.StrUtil;
@@ -44,9 +45,24 @@ public class PlayerChatListener implements Listener {
         }
         Player player = event.getPlayer();
         // 取消事件
-        event.setCancelled(true);
+        this.cancelEvent(event);
         // 发送消息
         sendMsg(player, event.getMessage(), ChatUtil.getChannel(player), null);
+    }
+
+    /**
+     * 取消事件
+     * 关闭 cancelChatEvent 时不取消事件, 改为清空原版收件人, 使依赖 ignoreCancelled 的插件也能收到消息
+     *
+     * @param event 聊天事件
+     */
+    private void cancelEvent(AsyncPlayerChatEvent event) {
+        boolean cancelChatEvent = BaseConstants.CONFIG.getBoolean("cancelChatEvent", true);
+        if (cancelChatEvent) {
+            event.setCancelled(true);
+            return;
+        }
+        event.getRecipients().clear();
     }
 
     /**

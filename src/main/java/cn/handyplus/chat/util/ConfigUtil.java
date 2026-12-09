@@ -137,6 +137,8 @@ public class ConfigUtil {
         HandyConfigUtil.setPathIsNotContains(BaseConstants.CONFIG, "repeatChat.minLength", 4, Collections.singletonList("相似度判断的最短消息长度, 完全相同不受限制"), "config.yml");
         // 3.10.4 聊天字数限制
         HandyConfigUtil.setPathIsNotContains(BaseConstants.CONFIG, "chatLength", 100, Collections.singletonList("单次发言最大字数, 0为不限制, 私信和喇叭同样受限"), "config.yml");
+        // 3.11.0 聊天事件兼容
+        HandyConfigUtil.setPathIsNotContains(BaseConstants.CONFIG, "cancelChatEvent", true, Arrays.asList("是否取消聊天事件", "true: 取消事件, 由本插件接管全部投递", "false: 不取消事件, 改为清空原版收件人, 使依赖 ignoreCancelled 的插件也能收到消息"), "config.yml");
         // 1.2.6 增加登录后默认频道设置
         HandyConfigUtil.setPathIsNotContains(BaseConstants.CONFIG, "firstLoginChatDefault", "default", Collections.singletonList("玩家第一次登录后的默认频道"), "config.yml");
         // 2.0.6 命令别名
